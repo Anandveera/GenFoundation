@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickDesk</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="brand-mark" aria-hidden="true">Q</div>
+      <div class="brand-copy">
+        <h1>QuickDesk</h1>
+        <p>Your little productivity space</p>
+      </div>
+      <span class="version-tag">v1.0</span>
+    </header>
+
+    <nav class="tabs" aria-label="QuickDesk tools">
+      <button class="tab-button active" id="calculatorTab" type="button" role="tab" aria-selected="true" aria-controls="calculatorPanel">
+        <span aria-hidden="true">＋</span> Calculator
+      </button>
+      <button class="tab-button" id="notepadTab" type="button" role="tab" aria-selected="false" aria-controls="notepadPanel">
+        <span aria-hidden="true">▤</span> Notepad
+      </button>
+    </nav>
+
+    <section class="tool-panel" id="calculatorPanel" role="tabpanel" aria-labelledby="calculatorTab">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">QUICK MATH</p>
+          <h2>Calculator</h2>
+        </div>
+        <span class="shortcut-hint">Keyboard supported</span>
+      </div>
+
+      <div class="calculator-display" aria-live="polite">
+        <div class="expression-line" id="expressionLine">Ready for a calculation</div>
+        <input id="calculatorDisplay" class="result-line" type="text" value="0" readonly aria-label="Calculator display">
+      </div>
+
+      <div class="keypad" id="keypad" aria-label="Calculator keypad">
+        <button class="key key-function" type="button" data-key="clear">AC</button>
+        <button class="key key-function" type="button" data-key="backspace" aria-label="Backspace">⌫</button>
+        <button class="key key-function" type="button" data-value="%">%</button>
+        <button class="key key-operator" type="button" data-value="÷">÷</button>
+
+        <button class="key" type="button" data-value="7">7</button>
+        <button class="key" type="button" data-value="8">8</button>
+        <button class="key" type="button" data-value="9">9</button>
+        <button class="key key-operator" type="button" data-value="×">×</button>
+
+        <button class="key" type="button" data-value="4">4</button>
+        <button class="key" type="button" data-value="5">5</button>
+        <button class="key" type="button" data-value="6">6</button>
+        <button class="key key-operator" type="button" data-value="−">−</button>
+
+        <button class="key" type="button" data-value="1">1</button>
+        <button class="key" type="button" data-value="2">2</button>
+        <button class="key" type="button" data-value="3">3</button>
+        <button class="key key-operator" type="button" data-value="+">+</button>
+
+        <button class="key key-function" type="button" data-value="(">(</button>
+        <button class="key" type="button" data-value="0">0</button>
+        <button class="key" type="button" data-value=".">.</button>
+        <button class="key key-equals" type="button" data-key="equals">=</button>
+      </div>
+      <p class="calculator-help">Use +, −, ×, ÷, parentheses and % (percentage). Press Enter to calculate and Escape to clear.</p>
+    </section>
+
+    <section class="tool-panel hidden" id="notepadPanel" role="tabpanel" aria-labelledby="notepadTab" hidden>
+      <div class="section-heading notes-heading">
+        <div>
+          <p class="eyebrow">YOUR QUICK NOTES</p>
+          <h2>Notepad</h2>
+        </div>
+        <span class="save-indicator" id="saveStatus"><span class="status-dot"></span> Loading…</span>
+      </div>
+
+      <label class="sr-only" for="noteText">Write your note</label>
+      <textarea id="noteText" maxlength="20000" placeholder="Write a note, reminder, or idea…" spellcheck="true"></textarea>
+      <div class="notes-footer">
+        <span id="characterCount">0 / 20,000 characters</span>
+        <div class="note-actions">
+          <button class="text-button" id="clearNoteButton" type="button">Clear</button>
+          <button class="primary-button" id="downloadNoteButton" type="button">Download .txt</button>
+        </div>
+      </div>
+      <p class="privacy-note">Saved locally in this browser. Your notes are not sent to a server.</p>
+    </section>
+
+    <footer class="app-footer">Made for your everyday tasks <span aria-hidden="true">✦</span></footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
